@@ -1,0 +1,10 @@
+# .github/metadata.yaml
+description: "A domain name valid under both RFC 1035 and RFC 1123, with RFC 5890 IDNA conversion, for Swift."
+topics:
+  - domain
+  - dns
+  - type-safety
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: compositions
