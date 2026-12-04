@@ -15,7 +15,7 @@ struct `README Tests` {
         #expect(domain.tld == "com")
         #expect(domain.sld == "example")
 
-        let subdomain = try domain.addingSubdomain("www")
+        let subdomain = try domain.subdomain("www")
         #expect(subdomain.name == "www.example.com")
         #expect(subdomain.isSubdomain(of: domain))
 

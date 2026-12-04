@@ -145,7 +145,7 @@ struct `Domain+RFC Tests` {
     func `a subdomain is added below a host name that is RFC 1123 only`() throws {
         let domain = try Domain("123.example.com")
 
-        let subdomain = try domain.addingSubdomain("mail")
+        let subdomain = try domain.subdomain("mail")
 
         #expect(subdomain.name == "mail.123.example.com")
         #expect(subdomain.rfc1035 == nil)
@@ -191,7 +191,7 @@ struct `Domain+RFC Tests` {
         let domain = try Domain("example.com")
 
         #expect(throws: Domain.Error.cannotCreateSubdomain) {
-            try domain.addingSubdomain("-mail")
+            try domain.subdomain("-mail")
         }
     }
 
@@ -200,7 +200,7 @@ struct `Domain+RFC Tests` {
         let domain = try Domain(labels: Array(repeating: String(repeating: "a", count: 63), count: 4))
 
         #expect(throws: Domain.Error.cannotCreateSubdomain) {
-            try domain.addingSubdomain("mail")
+            try domain.subdomain("mail")
         }
     }
 }

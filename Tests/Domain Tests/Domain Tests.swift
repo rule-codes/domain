@@ -43,7 +43,7 @@ struct `Domain Tests` {
     func `a subdomain is added below a domain`() throws {
         let domain = try Domain("example.com")
 
-        let subdomain = try domain.addingSubdomain("mail")
+        let subdomain = try domain.subdomain("mail")
 
         #expect(subdomain.name == "mail.example.com")
         #expect(subdomain.isSubdomain(of: domain))
@@ -53,7 +53,7 @@ struct `Domain Tests` {
     func `several subdomain levels are added at once`() throws {
         let domain = try Domain("example.com")
 
-        let subdomain = try domain.addingSubdomain("api", "v1")
+        let subdomain = try domain.subdomain("api", "v1")
 
         #expect(subdomain.name == "api.v1.example.com")
     }

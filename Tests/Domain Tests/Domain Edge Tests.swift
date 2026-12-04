@@ -29,7 +29,7 @@ extension `Domain Edge Tests` {
         func `a subdomain is added below an RFC 1123 only domain`() throws {
             let domain = try Domain("3com.example")
 
-            #expect(try domain.addingSubdomain("www").name == "www.3com.example")
+            #expect(try domain.subdomain("www").name == "www.3com.example")
         }
 
         @Test
@@ -62,7 +62,7 @@ extension `Domain Edge Tests` {
             let domain = try Domain("example.com")
 
             #expect(throws: Domain.Error.cannotCreateSubdomain) {
-                try domain.addingSubdomain("-bad")
+                try domain.subdomain("-bad")
             }
         }
 

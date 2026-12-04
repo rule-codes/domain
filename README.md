@@ -9,6 +9,6 @@ Use this package when you need a domain or host name that is valid under both DN
 - An RFC 1035 name that RFC 1123 refuses, such as the absolute form `example.com.`, can't become a `Domain`.
 - `Domain.isSubdomain(of:)` is strict: a domain is not a subdomain of itself. It compares the RFC 1035 forms when both domains have one, and the RFC 1123 forms otherwise.
 - `Domain.parent()` drops the leftmost label. `Domain.root()` keeps the last two labels, so the root of `example.com` is itself. A single-label name such as `localhost` has neither, and both return nil rather than throwing.
-- `Domain.addingSubdomain(_:)` reports every refusal, whether from a bad label or a name that grows too long, as the same `Domain.Error.cannotCreateSubdomain`.
+- `Domain.subdomain(_:)` reports every refusal, whether from a bad label or a name that grows too long, as the same `Domain.Error.cannotCreateSubdomain`.
 - A `Domain` only ever holds an ASCII host name. `Domain.init(unicode:)` converts each U-label of a name to its A-label, and `Domain.unicode()` returns the name with A-labels converted back to U-labels as a `String`.
 - Outside Embedded Swift, a domain is `Codable`: it encodes as its `name` string and decodes from one. Text that isn't a valid domain fails to decode with a data-corrupted `DecodingError`.

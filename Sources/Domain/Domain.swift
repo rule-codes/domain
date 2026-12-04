@@ -55,11 +55,11 @@ extension Domain {
     }
 
     public var tld: String? {
-        rfc1035?.tld?.rawValue ?? rfc1123.tld?.rawValue
+        rfc1035?.tld?.description ?? rfc1123.tld?.description
     }
 
     public var sld: String? {
-        rfc1035?.sld?.rawValue ?? rfc1123.sld?.rawValue
+        rfc1035?.sld?.description ?? rfc1123.sld?.description
     }
 }
 
@@ -73,8 +73,17 @@ extension Domain {
         return rfc1123.isSubdomain(of: parent.rfc1123)
     }
 
+    /// The domain with `labels` in front of this one: `example.com` with `"www"` is `www.example.com`.
+    public func subdomain<S: StringProtocol>(_ labels: S...) throws(Error) -> Domain {
+        try subdomain(labels: labels.map { String($0) })
+    }
+
+    @available(*, deprecated, renamed: "subdomain(_:)")
     public func addingSubdomain<S: StringProtocol>(_ components: S...) throws(Error) -> Domain {
-        let stringComponents = components.map { String($0) }
+        try subdomain(labels: components.map { String($0) })
+    }
+
+    internal func subdomain(labels stringComponents: [String]) throws(Error) -> Domain {
 
         if let domain = rfc1035 {
             do {
