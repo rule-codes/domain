@@ -23,17 +23,17 @@ let package = Package(
         .target(
             name: "Domain",
             dependencies: [
-                .product(name: "RFC 1035", package: "ietf-rfc-1035"),
-                .product(name: "RFC 1123", package: "ietf-rfc-1123"),
-                .product(name: "RFC 5890", package: "ietf-rfc-5890"),
+                .product(name: "IETF RFC 1035", package: "ietf-rfc-1035"),
+                .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
+                .product(name: "IETF RFC 5890", package: "ietf-rfc-5890"),
             ]
         ),
         .testTarget(
             name: "Domain Tests",
             dependencies: [
                 .target(name: "Domain"),
-                .product(name: "RFC 1035", package: "ietf-rfc-1035"),
-                .product(name: "RFC 1123", package: "ietf-rfc-1123"),
+                .product(name: "IETF RFC 1035", package: "ietf-rfc-1035"),
+                .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
             ]
         ),
     ],

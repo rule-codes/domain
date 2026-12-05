@@ -1,5 +1,5 @@
-import RFC_1035
-import RFC_1123
+import IETF_RFC_1035
+import IETF_RFC_1123
 import Testing
 
 @testable import Domain
