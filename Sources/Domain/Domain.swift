@@ -73,7 +73,6 @@ extension Domain {
         return rfc1123.isSubdomain(of: parent.rfc1123)
     }
 
-    /// The domain with `labels` in front of this one: `example.com` with `"www"` is `www.example.com`.
     public func subdomain<S: StringProtocol>(_ labels: S...) throws(Error) -> Domain {
         try subdomain(labels: labels.map { String($0) })
     }
@@ -190,7 +189,6 @@ extension Domain {
         try self.init(asciiString)
     }
 
-    /// Creates a domain from a name that may hold U-labels, converting each to its A-label.
     public init<S: StringProtocol>(unicode string: S) throws(Error) {
         let asciiString: String
         do throws(IETF.RFC.`5890`.IDNA.Error) {
@@ -210,7 +208,6 @@ extension Domain {
         name.split(separator: ".").contains { IETF.RFC.`5890`.IDNA.isALabel(String($0)) }
     }
 
-    /// The name with each A-label converted to its U-label.
     public func unicode() throws(Error) -> String {
         do throws(IETF.RFC.`5890`.IDNA.Error) {
             return try IETF.RFC.`5890`.IDNA.toUnicode(name)
