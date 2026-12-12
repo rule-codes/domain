@@ -1,0 +1,28 @@
+#if (os(macOS) || os(Linux)) && !DEBUG
+    import Benchmark
+    import Domain
+    import Testing
+
+    extension Allocations {
+        @Test
+        func `Domain parses a name into its RFC 1123 and RFC 1035 forms`() {
+            Self.record("Domain.init(_:)", expected: 13) {
+                do { Benchmark.consume(try Domain("example.com")) } catch {}
+            }
+        }
+
+        @Test
+        func `Domain joins its labels and parses them`() {
+            Self.record("Domain.init(labels:)", expected: 13) {
+                do { Benchmark.consume(try Domain(labels: ["example", "com"])) } catch {}
+            }
+        }
+
+        @Test
+        func `Domain converts a Unicode name to ASCII and parses it`() {
+            Self.record("Domain.init(unicode:)", expected: 19) {
+                do { Benchmark.consume(try Domain(unicode: "example.com")) } catch {}
+            }
+        }
+    }
+#endif
