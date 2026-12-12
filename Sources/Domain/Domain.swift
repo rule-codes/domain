@@ -44,7 +44,7 @@ extension Domain {
     }
 
     public init<S: StringProtocol>(labels: [S]) throws(Error) {
-        try self.init(labels.map { String($0) }.joined(separator: "."))
+        try self.init(labels.joined(separator: "."))
     }
 }
 
