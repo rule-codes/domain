@@ -77,11 +77,6 @@ extension Domain {
         try subdomain(labels: labels.map { String($0) })
     }
 
-    @available(*, deprecated, renamed: "subdomain(_:)")
-    public func addingSubdomain<S: StringProtocol>(_ components: S...) throws(Error) -> Domain {
-        try subdomain(labels: components.map { String($0) })
-    }
-
     internal func subdomain(labels stringComponents: [String]) throws(Error) -> Domain {
 
         if let domain = rfc1035 {
