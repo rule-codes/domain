@@ -133,12 +133,11 @@ struct `Domain+RFC Tests` {
     }
 
     @Test
-    func `an RFC 1035 domain that RFC 1123 refuses fails to convert`() throws {
+    func `a fully qualified RFC 1035 domain converts to RFC 1123`() throws {
         let rfc1035 = try IETF.RFC.`1035`.Domain("example.com.")
+        let domain = try Domain(rfc1035: rfc1035)
 
-        #expect(throws: Domain.Error.conversionFailure("RFC 1035", to: "RFC 1123")) {
-            try Domain(rfc1035: rfc1035)
-        }
+        #expect(domain.rfc1123.isFullyQualified)
     }
 
     @Test
