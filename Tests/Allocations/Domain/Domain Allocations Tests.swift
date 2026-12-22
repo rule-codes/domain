@@ -1,9 +1,19 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import Domain
+    import IETF_RFC_1035
     import Testing
 
     extension Allocations {
+        @Test
+        func `Domain takes an RFC 1035 name and keeps its RFC 1123 labels`() throws {
+            let name = try IETF.RFC.`1035`.Domain("example.com")
+            // CEILING: the RFC 1123 form it keeps holds its own array of labels.
+            Self.record("Domain.init(rfc1035:)", expected: 1) {
+                do { Benchmark.consume(try Domain(rfc1035: name)) } catch {}
+            }
+        }
+
         @Test
         func `Domain parses a name into its RFC 1123 and RFC 1035 forms`() {
             Self.record("Domain.init(_:)", expected: 13) {
