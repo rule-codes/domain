@@ -15,6 +15,7 @@ extension `Domain Edge Tests` {
             #expect(domain.rfc1035 == nil)
             #expect(domain.name == "3com.example")
             #expect(domain.tld == "example")
+            #expect(domain.sld == "3com")
         }
 
         @Test

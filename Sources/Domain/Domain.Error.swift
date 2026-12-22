@@ -13,3 +13,5 @@ extension Domain {
         case idnaConversionFailure(_ reason: String)
     }
 }
+
+extension Domain.Error: Swift.Hashable {}
