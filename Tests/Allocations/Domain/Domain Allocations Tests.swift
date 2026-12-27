@@ -45,6 +45,14 @@
         }
 
         @Test
+        func `an RFC 1035 name is taken from a domain that keeps it`() throws {
+            let domain = try Domain("example.com")
+            Self.record("IETF.RFC.`1035`.Domain.init(_:)", expected: 0) {
+                do { Benchmark.consume(try IETF.RFC.`1035`.Domain(domain)) } catch {}
+            }
+        }
+
+        @Test
         func `Domain converts a Unicode name to ASCII and parses it`() {
             Self.record("Domain.init(unicode:)", expected: 19) {
                 do { Benchmark.consume(try Domain(unicode: "example.com")) } catch {}
