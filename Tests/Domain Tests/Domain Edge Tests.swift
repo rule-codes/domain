@@ -22,8 +22,8 @@ extension `Domain Edge Tests` {
         func `an RFC 1123 only domain has a parent and a root`() throws {
             let domain = try Domain("a.3com.example")
 
-            #expect(try domain.parent()?.name == "3com.example")
-            #expect(try domain.root()?.name == "3com.example")
+            #expect(domain.parent()?.name == "3com.example")
+            #expect(domain.root()?.name == "3com.example")
         }
 
         @Test
@@ -55,7 +55,7 @@ extension `Domain Edge Tests` {
         func `a single label domain has no parent`() throws {
             let domain = try Domain("localhost")
 
-            #expect(try domain.parent() == nil)
+            #expect(domain.parent() == nil)
         }
 
         @Test

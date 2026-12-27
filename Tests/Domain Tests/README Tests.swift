@@ -19,7 +19,7 @@ struct `README Tests` {
         #expect(subdomain.name == "www.example.com")
         #expect(subdomain.isSubdomain(of: domain))
 
-        let parent = try subdomain.parent()
+        let parent = subdomain.parent()
         #expect(parent == domain)
     }
 

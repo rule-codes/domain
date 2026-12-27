@@ -52,8 +52,28 @@ struct `Domain+IDNA Tests` {
 
     @Test
     func `a name IDNA refuses is an IDNA conversion failure`() {
-        #expect(throws: Domain.Error.self) {
+        #expect(
+            throws: Domain.Error.idnaConversionFailure("Failed to convert 'a..b' to ASCII: A domain label is empty")
+        ) {
             try Domain(unicode: "a..b")
+        }
+    }
+
+    @Test
+    func `an A-label that is not Punycode has no ASCII and no Unicode form`() throws {
+        let domain = try Domain("xn--99999999.example")
+
+        #expect {
+            try Domain(ascii: domain)
+        } throws: { error in
+            String(describing: error)
+                .hasPrefix("IDNA conversion failed: Failed to convert 'xn--99999999.example' to ASCII: Punycode failed: ")
+        }
+        #expect {
+            try domain.unicode()
+        } throws: { error in
+            String(describing: error)
+                .hasPrefix("IDNA conversion failed: Failed to convert 'xn--99999999.example' to Unicode: Punycode failed: ")
         }
     }
 }

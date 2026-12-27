@@ -141,6 +141,24 @@ struct `Domain+RFC Tests` {
     }
 
     @Test
+    func `an RFC 1035 domain whose last label holds a digit has no RFC 1123 form`() throws {
+        let rfc1035 = try IETF.RFC.`1035`.Domain("example.a1")
+
+        #expect(throws: Domain.Error.conversionFailure("RFC 1035", to: "RFC 1123")) {
+            try Domain(rfc1035: rfc1035)
+        }
+    }
+
+    @Test
+    func `the parent and the root of a fully qualified domain are relative names`() throws {
+        let domain = try Domain(rfc1035: IETF.RFC.`1035`.Domain("www.Example.com."))
+
+        #expect(domain.parent()?.name == "Example.com")
+        #expect(domain.parent()?.rfc1123.isFullyQualified == false)
+        #expect(domain.root()?.name == "Example.com")
+    }
+
+    @Test
     func `a subdomain is added below a host name that is RFC 1123 only`() throws {
         let domain = try Domain("123.example.com")
 
@@ -155,7 +173,7 @@ struct `Domain+RFC Tests` {
     func `the parent of a host name that is RFC 1123 only regains its RFC 1035 form`() throws {
         let domain = try Domain("123.example.com")
 
-        let parent = try domain.parent()
+        let parent = domain.parent()
 
         #expect(parent?.name == "example.com")
         #expect(parent?.rfc1035?.name == "example.com")
@@ -165,7 +183,7 @@ struct `Domain+RFC Tests` {
     func `the root of a host name that is RFC 1123 only is its registrable domain`() throws {
         let domain = try Domain("api.123.example.com")
 
-        let root = try domain.root()
+        let root = domain.root()
 
         #expect(root?.name == "example.com")
     }
@@ -174,20 +192,29 @@ struct `Domain+RFC Tests` {
     func `a single-label domain has neither parent nor root`() throws {
         let domain = try Domain("localhost")
 
-        #expect(try domain.parent() == nil)
-        #expect(try domain.root() == nil)
+        #expect(domain.parent() == nil)
+        #expect(domain.root() == nil)
     }
 
     @Test
     func `the root of a registrable domain is itself`() throws {
         let domain = try Domain("example.com")
 
-        #expect(try domain.root() == domain)
+        #expect(domain.root() == domain)
     }
 
     @Test
     func `a subdomain with an invalid label is refused`() throws {
         let domain = try Domain("example.com")
+
+        #expect(throws: Domain.Error.cannotCreateSubdomain) {
+            try domain.subdomain("-mail")
+        }
+    }
+
+    @Test
+    func `an invalid label is refused below a host name that is RFC 1123 only`() throws {
+        let domain = try Domain("123.example.com")
 
         #expect(throws: Domain.Error.cannotCreateSubdomain) {
             try domain.subdomain("-mail")

@@ -62,7 +62,7 @@ struct `Domain Tests` {
     func `the parent of a subdomain is the domain above it`() throws {
         let domain = try Domain("mail.example.com")
 
-        let parent = try domain.parent()
+        let parent = domain.parent()
 
         #expect(parent?.name == "example.com")
     }
@@ -71,7 +71,7 @@ struct `Domain Tests` {
     func `the root of a deep subdomain is its registrable domain`() throws {
         let domain = try Domain("api.v1.example.com")
 
-        let root = try domain.root()
+        let root = domain.root()
 
         #expect(root?.name == "example.com")
     }

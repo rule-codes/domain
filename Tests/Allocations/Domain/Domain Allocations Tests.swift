@@ -29,6 +29,22 @@
         }
 
         @Test
+        func `Domain finds its parent`() throws {
+            let domain = try Domain("mail.example.com")
+            Self.record("Domain.parent()", expected: 2) {
+                Benchmark.consume(domain.parent())
+            }
+        }
+
+        @Test
+        func `Domain finds its root`() throws {
+            let domain = try Domain("mail.example.com")
+            Self.record("Domain.root()", expected: 2) {
+                Benchmark.consume(domain.root())
+            }
+        }
+
+        @Test
         func `Domain converts a Unicode name to ASCII and parses it`() {
             Self.record("Domain.init(unicode:)", expected: 19) {
                 do { Benchmark.consume(try Domain(unicode: "example.com")) } catch {}

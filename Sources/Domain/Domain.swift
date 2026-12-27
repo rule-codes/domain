@@ -95,33 +95,12 @@ extension Domain {
         }
     }
 
-    public func parent() throws(Error) -> Domain? {
-
-        if let domain = rfc1035 {
-            do {
-                guard let parent = try domain.parent() else { return nil }
-                return try Domain(rfc1035: parent)
-            } catch {
-                throw Error.conversionFailure("RFC 1035", to: "parent domain")
-            }
-        }
-
-        guard let parent = rfc1123.parent() else { return nil }
-        return Domain(rfc1123: parent)
+    public func parent() -> Domain? {
+        rfc1123.parent().map(Domain.init(rfc1123:))
     }
 
-    public func root() throws(Error) -> Domain? {
-        if let domain = rfc1035 {
-            do {
-                guard let root = try domain.root() else { return nil }
-                return try Domain(rfc1035: root)
-            } catch {
-                throw Error.conversionFailure("RFC 1035", to: "root domain")
-            }
-        }
-
-        guard let root = rfc1123.root() else { return nil }
-        return Domain(rfc1123: root)
+    public func root() -> Domain? {
+        rfc1123.root().map(Domain.init(rfc1123:))
     }
 }
 
