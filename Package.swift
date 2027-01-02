@@ -14,7 +14,11 @@ let package = Package(
     products: [
         .library(name: "Domain", targets: ["Domain"])
     ],
+    traits: [
+        .trait(name: "Coder", description: "Domain names as coder's Textual, which states their text for every format")
+    ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/coder", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-1035", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-1123", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5890", branch: "main"),
@@ -26,6 +30,7 @@ let package = Package(
                 .product(name: "IETF RFC 1035", package: "ietf-rfc-1035"),
                 .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
                 .product(name: "IETF RFC 5890", package: "ietf-rfc-5890"),
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
             ]
         ),
         .testTarget(
@@ -34,6 +39,7 @@ let package = Package(
                 .target(name: "Domain"),
                 .product(name: "IETF RFC 1035", package: "ietf-rfc-1035"),
                 .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
             ]
         ),
     ],
